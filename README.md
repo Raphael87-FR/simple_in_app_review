@@ -52,11 +52,11 @@ a third successful export. Avoid asking at launch, or in the middle of a task.
 
 **Do not ask the user a question first**, such as "Do you like the app?".
 [Google Play's guidelines](https://developer.android.com/guide/playcore/in-app-review#when-to-request)
-forbid any question before or while the review prompt is shown.
+say not to ask any question before or while the review prompt is shown.
 
-**Do not make it from a button.** The review prompt may not appear, so the user
-could tap the button and see nothing happen. For a "Rate this app" button, open
-the [store listing](#rate-this-app-button) instead.
+**Do not make a review request from a button.** The review prompt may not appear,
+so the user could tap the button and see nothing happen. For a "Rate this app"
+button, open the [store listing](#rate-this-app-button) instead.
 
 ### What `await` waits for
 
