@@ -62,7 +62,7 @@ jobs:
       # package for editing. Xcode cannot resolve it once Swift Package Manager
       # is off.
       - name: Remove the reference to the plugin's Swift package
-        run: sed -i '' '/78DABEA22ED26510000E7860/d' Runner.xcodeproj/project.pbxproj
+        run: sed -i '' '/\/\* simple_in_app_review \*\//d' Runner.xcodeproj/project.pbxproj
         working-directory: example/ios
       - run: flutter build ios --no-codesign
         working-directory: example
