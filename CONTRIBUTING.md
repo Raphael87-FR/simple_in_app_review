@@ -3,10 +3,12 @@
 ## Scope
 
 This plugin does one thing: `requestReview()` makes a review request, and fails
-silently. The scope is deliberately narrow, so pull requests that add another
-public function, report whether a request failed, or support another platform or
-store will be declined.
-[ADR 0001](docs/adr/0001-single-function-that-fails-silently.md) explains why.
+silently. [ADR 0001](docs/adr/0001-single-function-that-fails-silently.md)
+explains why there is no other public function, and why the app is not told that
+a request failed.
+
+The scope is deliberately narrow: pull requests that change either point, or that
+support another platform or store, will be declined.
 
 Bug fixes and documentation improvements are welcome. For anything else, open an
 issue first. Use the terms defined in the [glossary](GLOSSARY.md), and write

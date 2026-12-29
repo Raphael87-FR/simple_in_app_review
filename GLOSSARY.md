@@ -21,7 +21,7 @@ The app's public page in the **Store**, where a user can always leave a review.
 _Avoid_: Store page, app page
 
 **Quota**:
-The undisclosed limit a **Store** sets on how often the **Review Prompt** appears. Reaching it is not a **Failed Request**, and the app is never told.
+The limit a **Store** sets, and can change at any time, on how often the **Review Prompt** appears. Reaching it is not a **Failed Request**, and the app is never told.
 _Avoid_: Rate limit, throttling
 
 **Failed Request**:

@@ -55,8 +55,8 @@ the [store listing](#rate-this-app-button) instead.
 
 ### What `await` waits for
 
-- **On Android**, the future completes when Google Play reports that the review
-  flow has ended, so you can wait for it before moving on.
+- **On Android**, the future completes when Google Play reports that it has
+  finished with the request, so you can wait for the user before moving on.
 - **On iOS**, it completes immediately, as soon as the request has been made.
   Apple does not report when the prompt is closed.
 
@@ -73,8 +73,8 @@ always leave a review. Open it with a plain link, for example with
 
 ## Why the review prompt may not appear
 
-Often, nothing is wrong. These cases are normal, and the store does not tell your
-app about them, so do not expect a line in the log:
+Often, nothing is wrong. These cases are normal, and the native log usually says
+nothing about them:
 
 - **The quota is reached.** Each store limits how often a user sees the prompt,
   and can change that limit at any time. Apple currently documents a maximum of
