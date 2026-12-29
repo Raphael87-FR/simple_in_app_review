@@ -1,5 +1,4 @@
 group = "dev.hello_raphael.simple_in_app_review"
-version = "0.1.0"
 
 buildscript {
     val kotlinVersion = "2.4.20"
