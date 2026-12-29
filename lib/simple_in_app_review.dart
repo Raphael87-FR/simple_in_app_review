@@ -12,9 +12,9 @@ const _channel = MethodChannel('simple_in_app_review');
 /// whether the user left a review. For that reason, do not call this function
 /// from a button: the user could tap it and see nothing happen.
 ///
-/// On Android, the returned future completes when Google Play reports that its
-/// review flow has ended. On iOS, it completes as soon as the request has been
-/// made, not when the prompt is closed.
+/// On Android, the returned future completes when Google Play reports that it
+/// has finished with the request. On iOS, it completes as soon as the request
+/// has been made, not when the prompt is closed.
 ///
 /// If the request cannot be handed to the store, the future still completes
 /// normally and the reason is written to the native log.
