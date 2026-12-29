@@ -1,4 +1,4 @@
-/// Asks the store for a review without leaving the app.
+/// Asks the store to show its review prompt without leaving the app.
 library;
 
 import 'package:flutter/services.dart';
