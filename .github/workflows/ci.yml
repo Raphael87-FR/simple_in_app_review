@@ -1,0 +1,71 @@
+name: CI
+
+# Also covers Dependabot, which pushes its branches to this repository.
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze
+      - run: flutter test
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: ./.github/actions/setup-flutter
+      - run: flutter build apk
+        working-directory: example
+
+  build-ios-swift-package-manager:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter
+      - run: flutter config --enable-swift-package-manager
+      - run: flutter build ios --no-codesign
+        working-directory: example
+      # Flutter falls back to CocoaPods, without failing, for a plugin whose
+      # Swift package it does not find.
+      - name: Check that CocoaPods was not used
+        run: test ! -e Podfile
+        working-directory: example/ios
+
+  build-ios-cocoapods:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter
+      # CocoaPods itself comes with GitHub's macOS runners.
+      - run: flutter config --no-enable-swift-package-manager
+      # Flutter's template makes the example project open the plugin's Swift
+      # package for editing. Xcode cannot resolve it once Swift Package Manager
+      # is off.
+      - name: Remove the reference to the plugin's Swift package
+        run: sed -i '' '/78DABEA22ED26510000E7860/d' Runner.xcodeproj/project.pbxproj
+        working-directory: example/ios
+      - run: flutter build ios --no-codesign
+        working-directory: example
+      - name: Check that CocoaPods installed the plugin
+        run: grep simple_in_app_review Podfile.lock
+        working-directory: example/ios
