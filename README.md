@@ -19,7 +19,8 @@ Dart dependency other than Flutter.
 
 The plugin requires Flutter 3.44 or later. On iOS, it works with both Swift
 Package Manager and CocoaPods. On any other platform, the call throws Flutter's
-usual `MissingPluginException`.
+usual `MissingPluginException`: see
+[how to avoid it](#apps-that-also-target-other-platforms).
 
 ## Installation
 
@@ -49,6 +50,10 @@ user left a review.
 Make it after a moment the user enjoyed: a level completed, a workout finished,
 a third successful export. Avoid asking at launch, or in the middle of a task.
 
+**Do not ask the user a question first**, such as "Do you like the app?".
+[Google Play's guidelines](https://developer.android.com/guide/playcore/in-app-review#when-to-request)
+forbid any question before or while the review prompt is shown.
+
 **Do not make it from a button.** The review prompt may not appear, so the user
 could tap the button and see nothing happen. For a "Rate this app" button, open
 the [store listing](#rate-this-app-button) instead.
@@ -59,6 +64,25 @@ the [store listing](#rate-this-app-button) instead.
   finished with the request, so you can wait for the user before moving on.
 - **On iOS**, it completes immediately, as soon as the request has been made.
   Apple does not report when the prompt is closed.
+
+### Apps that also target other platforms
+
+If your app also runs on the web or on desktop, make the request only on iOS and
+Android:
+
+```dart
+import 'package:flutter/foundation.dart';
+import 'package:simple_in_app_review/simple_in_app_review.dart';
+
+Future<void> requestReviewOnMobile() async {
+  // In a mobile browser, defaultTargetPlatform is also iOS or Android.
+  if (kIsWeb) return;
+  if (defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.android) {
+    await requestReview();
+  }
+}
+```
 
 ### "Rate this app" button
 
@@ -127,6 +151,37 @@ If the prompt does not appear, check that the Google account on the device:
 
 To see a failed request, run your app on an emulator without Google Play: the
 app carries on, and the reason is in Logcat.
+
+### In your app's tests
+
+Unit and widget tests have no native side, so the call throws a
+`MissingPluginException`. Mock the plugin's method channel to avoid it, and to
+check that your app made a review request:
+
+```dart
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:simple_in_app_review/simple_in_app_review.dart';
+
+void main() {
+  final binding = TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel('simple_in_app_review');
+
+  test('makes a review request', () async {
+    final messenger = binding.defaultBinaryMessenger;
+    final calls = <String>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call.method);
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    await requestReview(); // Replace with the code you want to test.
+
+    expect(calls, ['requestReview']);
+  });
+}
+```
 
 ## Contributing
 
