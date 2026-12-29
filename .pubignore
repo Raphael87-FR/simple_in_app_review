@@ -1,0 +1,21 @@
+# Agent instructions and internal documentation
+/AGENTS.md
+/CLAUDE.md
+/CONTRIBUTING.md
+/GLOSSARY.md
+/docs/
+
+# This file replaces the .gitignore next to it, so its patterns are repeated
+# here. Hidden files are never published.
+*.class
+*.log
+*.pyc
+*.swp
+migrate_working_dir/
+*.iml
+*.ipr
+*.iws
+/pubspec.lock
+**/doc/api/
+/build/
+/coverage/
