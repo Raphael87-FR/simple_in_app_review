@@ -1,7 +1,7 @@
 group = "dev.hello_raphael.simple_in_app_review"
 
 buildscript {
-    val kotlinVersion = "2.4.20"
+    val kotlinVersion = "2.5.0"
     repositories {
         google()
         mavenCentral()
