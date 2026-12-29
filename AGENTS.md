@@ -1,3 +1,7 @@
+## Language
+
+- Write everything in this project in English: code, identifiers, comments, tests, documentation, issues, pull requests and commit messages.
+
 ## Agent skills
 
 ### Issue tracker
