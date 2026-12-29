@@ -12,4 +12,5 @@ project maintained on a best-effort basis.
 
 ## Supported versions
 
-Only the latest commit on `main` is supported.
+Only the latest version published on
+[pub.dev](https://pub.dev/packages/simple_in_app_review) is supported.
