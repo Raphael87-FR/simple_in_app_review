@@ -1,8 +1,6 @@
 package dev.hello_raphael.simple_in_app_review
 
 import android.app.Activity
-import android.util.Log
-import com.google.android.gms.tasks.Tasks
 import com.google.android.play.core.review.ReviewManager
 import com.google.android.play.core.review.ReviewManagerFactory
 import io.flutter.embedding.engine.plugins.FlutterPlugin
@@ -13,7 +11,10 @@ import io.flutter.plugin.common.MethodChannel
 
 class SimpleInAppReviewPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandler {
     private lateinit var channel: MethodChannel
-    private lateinit var reviewManager: ReviewManager
+
+    // Internal so that tests can replace it.
+    internal lateinit var reviewManager: ReviewManager
+
     private var activity: Activity? = null
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
@@ -31,25 +32,7 @@ class SimpleInAppReviewPlugin : FlutterPlugin, ActivityAware, MethodChannel.Meth
             result.notImplemented()
             return
         }
-        val reviewInfoRequest =
-            try {
-                reviewManager.requestReviewFlow()
-            } catch (exception: Exception) {
-                Tasks.forException(exception)
-            }
-        reviewInfoRequest
-            // An exception thrown in this block, or by launchReviewFlow, fails the task.
-            .onSuccessTask { reviewInfo ->
-                // Read the activity only now: it may have changed since the call was made.
-                val currentActivity = checkNotNull(activity) { "the app has no current activity." }
-                reviewManager.launchReviewFlow(currentActivity, reviewInfo)
-            }
-            .addOnCompleteListener { task ->
-                if (!task.isSuccessful) {
-                    Log.e(TAG, "Review request not made: ${task.exception?.message}")
-                }
-                result.success(null)
-            }
+        ReviewRequest(reviewManager) { activity }.make(result)
     }
 
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
@@ -66,9 +49,5 @@ class SimpleInAppReviewPlugin : FlutterPlugin, ActivityAware, MethodChannel.Meth
 
     override fun onDetachedFromActivity() {
         activity = null
-    }
-
-    private companion object {
-        const val TAG = "simple_in_app_review"
     }
 }

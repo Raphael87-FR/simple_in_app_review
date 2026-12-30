@@ -47,4 +47,6 @@ kotlin {
 
 dependencies {
     implementation("com.google.android.play:review:2.0.2")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
 }

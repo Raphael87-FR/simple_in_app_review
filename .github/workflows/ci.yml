@@ -36,6 +36,9 @@ jobs:
       - uses: ./.github/actions/setup-flutter
       - run: flutter build apk
         working-directory: example
+      # Flutter generates gradlew during the build above.
+      - run: ./gradlew :simple_in_app_review:testDebugUnitTest
+        working-directory: example/android
 
   build-ios-swift-package-manager:
     runs-on: macos-latest
