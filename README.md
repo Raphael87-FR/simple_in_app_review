@@ -10,8 +10,9 @@ await requestReview();
 That is the whole API: one function, which never interrupts your app and adds no
 Dart dependency other than Flutter.
 
-<img src="screenshots/ios-review-prompt.webp" width="260" alt="The App Store review prompt on iOS">
-<img src="screenshots/ios-review-prompt-rated.webp" width="260" alt="The App Store review prompt on iOS, after the user taps a star">
+| iOS | Android |
+| --- | ------- |
+| <img src="screenshots/ios-review-prompt.webp" width="180" alt="The App Store review prompt on iOS"> <img src="screenshots/ios-review-prompt-rated.webp" width="180" alt="The App Store review prompt on iOS, after the user taps a star"> | <img src="screenshots/android-review-prompt.webp" width="180" alt="The Google Play review prompt on Android"> <img src="screenshots/android-review-prompt-rated.webp" width="180" alt="The Google Play review prompt on Android, with a rating and a comment"> |
 
 ## Supported platforms
 

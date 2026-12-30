@@ -9,6 +9,10 @@ screenshots:
     path: screenshots/ios-review-prompt.webp
   - description: The App Store review prompt on iOS, after the user taps a star.
     path: screenshots/ios-review-prompt-rated.webp
+  - description: The Google Play review prompt on Android.
+    path: screenshots/android-review-prompt.webp
+  - description: The Google Play review prompt on Android, with a rating and a comment.
+    path: screenshots/android-review-prompt-rated.webp
 
 environment:
   sdk: ^3.12.0
