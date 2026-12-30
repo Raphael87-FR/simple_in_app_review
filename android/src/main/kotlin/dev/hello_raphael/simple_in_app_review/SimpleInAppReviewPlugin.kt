@@ -2,6 +2,7 @@ package dev.hello_raphael.simple_in_app_review
 
 import android.app.Activity
 import android.util.Log
+import com.google.android.gms.tasks.Tasks
 import com.google.android.play.core.review.ReviewManager
 import com.google.android.play.core.review.ReviewManagerFactory
 import io.flutter.embedding.engine.plugins.FlutterPlugin
@@ -30,7 +31,13 @@ class SimpleInAppReviewPlugin : FlutterPlugin, ActivityAware, MethodChannel.Meth
             result.notImplemented()
             return
         }
-        reviewManager.requestReviewFlow()
+        val reviewInfoRequest =
+            try {
+                reviewManager.requestReviewFlow()
+            } catch (exception: Exception) {
+                Tasks.forException(exception)
+            }
+        reviewInfoRequest
             // An exception thrown in this block, or by launchReviewFlow, fails the task.
             .onSuccessTask { reviewInfo ->
                 // Read the activity only now: it may have changed since the call was made.
