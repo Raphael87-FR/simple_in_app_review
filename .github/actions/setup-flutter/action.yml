@@ -1,5 +1,12 @@
 name: Set up Flutter
-description: Installs the Flutter version used by every job.
+description: Installs Flutter, in the version used by most jobs unless told otherwise.
+
+inputs:
+  flutter-version:
+    description: The Flutter version to install.
+    # Pinned so that a Flutter release cannot block an unrelated change.
+    # Dependabot does not update it: raise it by hand.
+    default: 3.50.4
 
 # Replaces subosito/flutter-action: it calls actions/cache by tag, which the
 # repository's "actions must be pinned to a full-length commit SHA" setting
@@ -9,9 +16,7 @@ runs:
   steps:
     - shell: bash
       env:
-        # Pinned so that a Flutter release cannot block an unrelated change.
-        # Dependabot does not update it: raise it by hand.
-        FLUTTER_VERSION: 3.50.4
+        FLUTTER_VERSION: ${{ inputs.flutter-version }}
       run: |
         git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
         echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
