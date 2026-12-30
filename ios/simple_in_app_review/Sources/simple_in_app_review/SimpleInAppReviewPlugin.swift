@@ -24,8 +24,13 @@ public class SimpleInAppReviewPlugin: NSObject, FlutterPlugin {
 
   @MainActor private static func requestReview() {
     let windowScenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-    guard let scene = windowScenes.first(where: { $0.activationState == .foregroundActive }) else {
-      logger.error("Review request not made: the app has no active window scene.")
+    // Accept an inactive scene too, for example while the app opens or behind a
+    // system alert: the app cannot detect a failed request, so it would be lost.
+    guard
+      let scene = windowScenes.first(where: { $0.activationState == .foregroundActive })
+        ?? windowScenes.first(where: { $0.activationState == .foregroundInactive })
+    else {
+      logger.error("Review request not made: the app has no foreground window scene.")
       return
     }
     if #available(iOS 16.0, *) {
