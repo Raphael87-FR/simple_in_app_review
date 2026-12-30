@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'simple_in_app_review'
-  s.version          = '0.1.1'
+  s.version          = '0.1.2'
   s.summary          = 'Ask the App Store to show its review prompt from a Flutter app.'
   s.homepage         = 'https://github.com/Raphael87-FR/simple_in_app_review'
   s.license          = { :type => 'BSD-3-Clause', :file => '../LICENSE' }
