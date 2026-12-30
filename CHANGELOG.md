@@ -1,3 +1,10 @@
+## 0.1.2
+
+- iOS: a review request made while the app is in the foreground but not active
+  yet, for example while it opens or behind a system alert, now reaches the App
+  Store instead of being lost.
+- The README and the pub.dev page show the review prompt on iOS and Android.
+
 ## 0.1.1
 
 - Android: if Google Play throws as soon as the request is made,
