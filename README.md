@@ -154,9 +154,42 @@ app carries on, and the reason is in Logcat.
 
 ### In your app's tests
 
-Unit and widget tests have no native side, so the call throws a
-`MissingPluginException`. Mock the plugin's method channel to avoid it, and to
-check that your app made a review request:
+Unit and widget tests have no native side, so calling `requestReview()` there
+throws a `MissingPluginException`. To avoid it, let your code receive the
+function as a parameter, `requestReview` by default. Your test can then pass a
+fake, and check that your app made a review request:
+
+```dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:simple_in_app_review/simple_in_app_review.dart';
+
+// This function belongs in your app's code, not in the test file.
+Future<void> onWorkoutCompleted({
+  Future<void> Function() makeReviewRequest = requestReview,
+}) async {
+  // Save the workout, then:
+  await makeReviewRequest();
+}
+
+void main() {
+  test('makes a review request when a workout is completed', () async {
+    var reviewRequests = 0;
+
+    await onWorkoutCompleted(
+      makeReviewRequest: () async {
+        reviewRequests++;
+      },
+    );
+
+    expect(reviewRequests, 1);
+  });
+}
+```
+
+If your code calls `requestReview()` directly and you cannot change it, mock the
+plugin's method channel instead. This relies on the plugin's internals: the
+names of the channel and its method may change in any version, and break your
+test.
 
 ```dart
 import 'package:flutter/services.dart';
