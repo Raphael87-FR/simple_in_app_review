@@ -12,7 +12,7 @@ Dart dependency other than Flutter.
 
 | iOS | Android |
 | --- | ------- |
-| <img src="screenshots/ios-review-prompt.webp" width="180" alt="The App Store review prompt on iOS"> <img src="screenshots/ios-review-prompt-rated.webp" width="180" alt="The App Store review prompt on iOS, after the user taps a star"> | <img src="screenshots/android-review-prompt.webp" width="180" alt="The Google Play review prompt on Android"> <img src="screenshots/android-review-prompt-rated.webp" width="180" alt="The Google Play review prompt on Android, with a rating and a comment"> |
+| <img src="https://raw.githubusercontent.com/Raphael87-FR/simple_in_app_review/main/screenshots/ios-review-prompt.webp" width="180" alt="The App Store review prompt on iOS"> <img src="https://raw.githubusercontent.com/Raphael87-FR/simple_in_app_review/main/screenshots/ios-review-prompt-rated.webp" width="180" alt="The App Store review prompt on iOS, after the user taps a star"> | <img src="https://raw.githubusercontent.com/Raphael87-FR/simple_in_app_review/main/screenshots/android-review-prompt.webp" width="180" alt="The Google Play review prompt on Android"> <img src="https://raw.githubusercontent.com/Raphael87-FR/simple_in_app_review/main/screenshots/android-review-prompt-rated.webp" width="180" alt="The Google Play review prompt on Android, with a rating and a comment"> |
 
 ## Supported platforms
 
