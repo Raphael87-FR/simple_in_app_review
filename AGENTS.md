@@ -4,14 +4,6 @@
 
 ## Agent skills
 
-### Issue tracker
-
-Issues live in GitHub Issues (`Raphael87-FR/simple_in_app_review`), via the `gh` CLI. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+- Before you create, read or change an issue or PR, read `docs/agents/issue-tracker.md`. Issues live in GitHub Issues (`Raphael87-FR/simple_in_app_review`), via the `gh` CLI.
+- Before you apply a triage label, read `docs/agents/triage-labels.md`. This repo uses the five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
+- Before you name a domain concept, read `docs/agents/domain.md`. This repo is single-context: one `GLOSSARY.md` and `docs/adr/` at the root.
